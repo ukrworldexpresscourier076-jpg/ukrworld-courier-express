@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UKRWORLD Courier Express – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    .box {
+      max-width: 500px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Admin Panel</h1>
+
+    <label>Customer Name</label>
+    <input type="text" id="customer" placeholder="Enter customer name">
+
+    <label>Tracking ID</label>
+    <input type="text" id="tracking" placeholder="Click Generate" readonly>
+
+    <button onclick="generateTracking()">Generate Tracking ID</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function generateTracking() {
+      const prefix = "UKR";
+      const random = Math.floor(100000 + Math.random() * 900000);
+      const trackingId = prefix + random;
+
+      document.getElementById("tracking").value = trackingId;
+      document.getElementById("result").innerText =
+        "Tracking ID generated successfully!";
+    }
+  </script>
+
+</body>
+</html>
